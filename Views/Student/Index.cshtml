@@ -1,0 +1,75 @@
+﻿@model IEnumerable<StudentEnroll.Models.Student>
+
+@{
+    ViewData["Title"] = "Student";
+}
+
+<h1>Student Name</h1>
+
+<a class="btn btn-primary" asp-controller="Student" asp-action="Create">
+    Add Student
+</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Major</th>
+            <th>Email</th>
+            <th>Manage</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Student_Id</td>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.Major</td>
+                <td>@student.Email</td>
+
+                <td>
+                    <a class="btn btn-warning"
+                       asp-controller="Student"
+                       asp-action="Edit"
+                       asp-route-id="@student.Student_Id">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-danger"
+                       asp-controller="Student"
+                       asp-action="Delete"
+                       asp-route-id="@student.Student_Id"
+                       onclick="return confirm('Delete @student.FirstName ?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="mt-3">
+
+    @if (ViewBag.CurrentPage > 1)
+    {
+        <a class="btn btn-secondary"
+           asp-action="Index"
+           asp-route-page="@(ViewBag.CurrentPage - 1)">
+            Previous
+        </a>
+    }
+
+    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+    {
+        <a class="btn btn-secondary"
+           asp-action="Index"
+           asp-route-page="@(ViewBag.CurrentPage + 1)">
+            Next
+        </a>
+    }
+
+</div>

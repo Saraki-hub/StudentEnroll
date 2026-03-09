@@ -1,0 +1,39 @@
+﻿@model IEnumerable<StudentEnroll.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Enrollment";
+}
+
+<h1>Course Enroll</h1>
+
+<a class="btn btn-primary" asp-controller="Enrollment" asp-action="Create">
+    Enroll Course
+</a>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>DateTime</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Enroll_Id</td>
+                <td>@item.Student.FirstName</td>
+                <td>@item.Courses.Courses_Name</td>
+                <td>@item.Enroll_Date</td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>

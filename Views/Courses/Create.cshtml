@@ -1,0 +1,41 @@
+﻿@model Courses
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<h1>Create Courses</h1>
+
+<form method="post" asp-controller="Courses" asp-action="Create">
+
+    <div class="form-group">
+        <label asp-for="Courses_Name"></label>
+        <input type="text" asp-for="Courses_Name" class="form-control" />
+        <span asp-validation-for="Courses_Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Courses_Detail"></label>
+        <textarea asp-for="Courses_Detail" class="form-control"></textarea>
+        <span asp-validation-for="Courses_Detail" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Credit"></label>
+        <input type="number" asp-for="Credit" class="form-control" />
+        <span asp-validation-for="Credit" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Room"></label>
+        <input type="text" asp-for="Room" class="form-control" />
+        <span asp-validation-for="Room" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary my-2">บันทึก</button>
+
+    <a asp-controller="Courses" asp-action="Index" class="btn btn-secondary">
+        กลับ
+    </a>
+
+</form>
